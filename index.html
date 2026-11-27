@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROLLIN' — Keep it rollin'</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Textura de fotocopia (grano + líneas de escaneo) -->
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Barra superior --------------------------------------------------------->
+  <header class="topbar">
+    <p class="brand glitch" data-text="ROLLIN'">ROLLIN'</p>
+
+    <p class="topbar__scrawl">track 01 // scroll it, don't stop it</p>
+
+    <div class="stamp">
+      <span class="status-dot" id="status-dot"></span>
+      <strong id="status-label">STANDBY</strong>
+    </div>
+  </header>
+
+  <!-- Escenario --------------------------------------------------------------->
+  <main class="stage">
+
+    <!-- Decoración de fondo: palabras gigantes y cintas que cruzan -->
+    <div class="decor" aria-hidden="true">
+      <span class="bg-word bg-word--1">KEEP</span>
+      <span class="bg-word bg-word--2">ROLLIN</span>
+
+      <div class="tape-strip tape-strip--a">
+        <div class="tape-strip__track">
+          <span>KEEP ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ KEEP ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖&nbsp;</span>
+          <span>KEEP ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ KEEP ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖ ROLLIN' ✖&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="tape-strip tape-strip--b">
+        <div class="tape-strip__track">
+          <span>DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖&nbsp;</span>
+          <span>DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖ DON'T STOP ✖ 1.00× ✖&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Póster pegado con cinta (las capas las crea main.js) -->
+    <div class="poster-wrap">
+      <figure class="frame">
+        <div class="poster" id="poster"></div>
+
+        <span class="duct duct--tl"></span>
+        <span class="duct duct--tr"></span>
+        <span class="duct duct--bl"></span>
+        <span class="duct duct--br"></span>
+
+        <span class="sticker sticker--a">1.00× or bust</span>
+        <span class="sticker sticker--b">Don't stop</span>
+      </figure>
+    </div>
+
+    <p class="stage__hint" id="scroll-hint">Keep rollin' ↓</p>
+  </main>
+
+  <!-- Barra lateral para arrastrar (rodillo) --------------------------------->
+  <div class="scroller" id="scroller" aria-label="Drag down to play">
+    <span class="scroller__cap"></span>
+    <div class="scroller__grip" id="scroller-grip"></div>
+    <span class="scroller__label">Drag ↓</span>
+    <span class="scroller__cap"></span>
+  </div>
+
+  <!-- Barra inferior: progreso de la canción --------------------------------->
+  <footer class="bottombar">
+    <span class="bottombar__label">progress</span>
+    <div class="progress">
+      <div class="progress__fill" id="track-progress"></div>
+    </div>
+    <span class="bottombar__time" id="track-time">0:00 / 0:00</span>
+  </footer>
+
+  <!-- Pantalla de inicio ----------------------------------------------------->
+  <div class="overlay" id="intro-screen">
+    <div class="panel">
+      <span class="duct duct--panel-l"></span>
+      <span class="duct duct--panel-r"></span>
+
+      <p class="panel__kicker">interactive poster no. 01</p>
+      <p class="panel__title glitch" data-text="ROLLIN'">ROLLIN'</p>
+
+      <ol class="steps">
+        <li><span>01</span>Scroll down or drag the bar on the right to play the song.</li>
+        <li><span>02</span>Keep it at its real speed. Too fast or too slow and the pitch goes wild.</li>
+        <li><span>03</span>Stopping counts against you. You get graded at the end.</li>
+      </ol>
+
+      <button class="btn" id="start-button" type="button">Start ▶</button>
+    </div>
+  </div>
+
+  <!-- Pantalla final: puntuación --------------------------------------------->
+  <div class="overlay is-hidden" id="end-screen">
+    <div class="panel score">
+      <span class="duct duct--panel-l"></span>
+      <span class="duct duct--panel-r"></span>
+
+      <p class="panel__kicker">your score</p>
+
+      <div class="score__main">
+        <p class="score__grade" id="score-grade">S</p>
+        <div class="score__side">
+          <p class="score__percent"><span id="score-percent">0</span>%</p>
+          <p class="score__message" id="score-message">—</p>
+        </div>
+      </div>
+
+      <dl class="score__stats">
+        <div>
+          <dt>Average speed</dt>
+          <dd id="stat-average">1.00×</dd>
+        </div>
+        <div>
+          <dt>Time in the zone</dt>
+          <dd id="stat-zone">0%</dd>
+        </div>
+        <div>
+          <dt>Best streak</dt>
+          <dd id="stat-streak">0:00</dd>
+        </div>
+      </dl>
+
+      <button class="btn" id="restart-button" type="button">Run it back ↺</button>
+    </div>
+  </div>
+
+  <!-- Panel de datos: solo se ve si DEBUG = true en main.js ------------------>
+  <div class="datos">
+    <p>Estado: <span id="game-state">intro</span></p>
+    <p>Entrada: <span id="input-source">—</span></p>
+    <p>Raw: <span id="speed-raw">0</span> px/s</p>
+    <p>Smooth: <span id="speed-smooth">0</span> px/s</p>
+    <p>Promedio 2s: <span id="speed-average">0</span> px/s</p>
+    <p>Velocidad: <span id="speed-rate">0.00</span>×</p>
+    <p>Audio: <span id="audio-rate">pausa</span></p>
+    <p>Canción: <span id="song-time">0:00 / 0:00</span></p>
+    <p>Precisión: <span id="live-accuracy">—</span></p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
